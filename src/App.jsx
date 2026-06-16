@@ -242,7 +242,7 @@ export default function App() {
     setFormStatus('sending'); // opcional: estado de carregamento
 
     try {
-      const response = await fetch('http://localhost:3001/api/contatos', {
+      const response = await fetch('https://vertice-backend.vercel.app/api/contatos', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
