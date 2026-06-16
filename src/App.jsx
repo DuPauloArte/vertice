@@ -149,6 +149,14 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
+  // NOVO: Estado para os campos do formulário
+  const [formData, setFormData] = useState({
+    nome: '',
+    whatsapp: '',
+    email: '',
+    foco: 'Rótulos e Produto Físico'
+  });
+
   // COLE AQUI O SEU JSON
   const dadosJson = {"model": {
     "gender": "female",
@@ -229,13 +237,35 @@ export default function App() {
     }
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    setFormStatus('success');
-    setTimeout(() => {
-      setIsModalOpen(false);
+    setFormStatus('sending'); // opcional: estado de carregamento
+
+    try {
+      const response = await fetch('http://localhost:3001/api/contatos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setFormStatus('success');
+        setTimeout(() => {
+          setIsModalOpen(false);
+          setFormStatus('idle');
+          // Limpa o formulário
+          setFormData({ nome: '', whatsapp: '', email: '', foco: 'Rótulos e Produto Físico' });
+        }, 3000);
+      } else {
+        console.error('Erro ao enviar formulário');
+        setFormStatus('idle');
+      }
+    } catch (error) {
+      console.error('Erro de conexão:', error);
       setFormStatus('idle');
-    }, 3000);
+    }
   };
 
   // Tracking do mouse para o efeito de glassmorphism
@@ -729,28 +759,56 @@ export default function App() {
               </div>
             ) : (
               <form className="space-y-4" onSubmit={handleFormSubmit}>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Nome / Empresa</label>
-                  <input type="text" required className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">WhatsApp de Contato</label>
-                  <input type="tel" required className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Foco Principal</label>
-                  <select className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors appearance-none">
-                    <option>Rótulos e Produto Físico</option>
-                    <option>Mídia, Criativos e Growth</option>
-                    <option>Identidade Visual & Branding</option>
-                    <option>Produção Audiovisual</option>
-                    <option>Consultoria Completa</option>
-                  </select>
-                </div>
-                <button type="submit" className="w-full py-4 rounded-xl bg-gradient-to-r from-[#0055FF] to-[#00F0FF] text-[#030712] font-bold hover:opacity-90 transition-opacity mt-4 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
-                  Solicitar Avaliação
-                </button>
-              </form>
+  <div>
+    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Nome / Empresa</label>
+    <input 
+      type="text" 
+      required 
+      value={formData.nome}
+      onChange={(e) => setFormData({...formData, nome: e.target.value})}
+      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" 
+    />
+  </div>
+  <div>
+    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">WhatsApp de Contato</label>
+    <input 
+      type="tel" 
+      required 
+      value={formData.whatsapp}
+      onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
+      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" 
+    />
+  </div>
+
+  <div>
+    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">E-mail</label>
+    <input 
+      type="email" 
+      required 
+      value={formData.email}
+      onChange={(e) => setFormData({...formData, email: e.target.value})}
+      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" 
+    />
+  </div>
+
+  <div>
+    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Foco Principal</label>
+    <select 
+      value={formData.foco}
+      onChange={(e) => setFormData({...formData, foco: e.target.value})}
+      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors appearance-none"
+    >
+      <option value="Rótulos e Produto Físico">Rótulos e Produto Físico</option>
+      <option value="Mídia, Criativos e Growth">Mídia, Criativos e Growth</option>
+      <option value="Identidade Visual & Branding">Identidade Visual & Branding</option>
+      <option value="Produção Audiovisual">Produção Audiovisual</option>
+      <option value="Consultoria Completa">Consultoria Completa</option>
+    </select>
+  </div>
+  <button type="submit" className="w-full py-4 rounded-xl bg-gradient-to-r from-[#0055FF] to-[#00F0FF] text-[#030712] font-bold hover:opacity-90 transition-opacity mt-4 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+    Solicitar Avaliação
+  </button>
+</form>
             )}
           </div>
         </div>
