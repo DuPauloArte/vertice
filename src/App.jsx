@@ -96,7 +96,7 @@ const BeforeAfterSlider = () => {
           className="absolute bottom-6 right-6 px-4 py-2 rounded-full bg-[#030712]/90 text-[#00F0FF] text-xs md:text-sm font-bold backdrop-blur-md border border-[#00F0FF]/30 z-10 transition-opacity duration-300 shadow-[0_0_15px_rgba(0,240,255,0.2)]"
           style={{ opacity: position > 65 ? 0 : 1 }}
         >
-          Depois com IA <i className="ph-fill m ph-magic-wand text-sm "></i>
+          Depois com nossa Tecnica
         </div>
       </div>
 
@@ -149,47 +149,26 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  // NOVO: Estado para os campos do formulário
-  const [formData, setFormData] = useState({
-    nome: '',
-    whatsapp: '',
-    email: '',
-    foco: 'Rótulos e Produto Físico'
-  });
-
   // COLE AQUI O SEU JSON
-  const dadosJson = {"model": {
-    "gender": "female",
-    "age_range": "18-25",
-    "skin_tone": "fair",
-    "hair_color": "copper red",
-    "hair_style": "long curly voluminous",
-    "expression": "smiling",
-    "clothing": "oversized white button-up shirt",
-    "pose": "cross-legged sitting on table"
-  },
-  "changes": [
-    {
-      "type": "background",
-      "from": "white studio background",
-      "to": "dark gray premium backdrop"
+  const dadosJson = {
+    "id_projeto": "VT-8924",
+    "arquivo_bruto": "captura_raw.nef",
+    "processamento_ia": {
+      "motor": "Vertice Core Vision v4",
+      "upscale_resolve": "8K Ultra Sharp",
+      "color_grading": "LUT_Neon_Ice_Profile.cube"
     },
-    {
-      "type": "lighting",
-      "from": "soft studio light",
-      "to": "warm cinematic rim light with golden halo"
-    },
-    {
-      "type": "object_added",
-      "object": "luxury perfume bottle",
-      "location": "right hand"
-    },
-    {
-      "type": "color_grading",
-      "from": "neutral",
-      "to": "warm luxury advertising look"
+    "intervencoes_cirurgicas": [
+      "Reconstrução algorítmica de textura",
+      "Recorte perfeito de background",
+      "Dodge & Burn volumétrico localizado",
+      "Injeção de reflexos hiper-realistas"
+    ],
+    "status_de_conversao": {
+      "aumento_projetado_ctr": "+54.3%",
+      "aprovacao": true
     }
-  ]};
+  };
 
   // Injetar script dos ícones e gerenciar eventos globais de scroll
   useEffect(() => {
@@ -237,35 +216,13 @@ export default function App() {
     }
   };
 
-  const handleFormSubmit = async (e) => {
+  const handleFormSubmit = (e) => {
     e.preventDefault();
-    setFormStatus('sending'); // opcional: estado de carregamento
-
-    try {
-      const response = await fetch('https://vertice-backend.vercel.app/api/contatos', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setFormStatus('success');
-        setTimeout(() => {
-          setIsModalOpen(false);
-          setFormStatus('idle');
-          // Limpa o formulário
-          setFormData({ nome: '', whatsapp: '', email: '', foco: 'Rótulos e Produto Físico' });
-        }, 3000);
-      } else {
-        console.error('Erro ao enviar formulário');
-        setFormStatus('idle');
-      }
-    } catch (error) {
-      console.error('Erro de conexão:', error);
+    setFormStatus('success');
+    setTimeout(() => {
+      setIsModalOpen(false);
       setFormStatus('idle');
-    }
+    }, 3000);
   };
 
   // Tracking do mouse para o efeito de glassmorphism
@@ -286,8 +243,8 @@ export default function App() {
       <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${scrolled ? 'py-2' : 'py-4'}`}>
         <div className="absolute inset-0 bg-[#030712]/60 backdrop-blur-md border-b border-white/5"></div>
         <div className="max-w-7xl mx-auto px-6 relative z-10 flex justify-between items-center">
-          <a href="#">
-            {/* Vertice<span className="text-[#00F0FF]">.</span> */}<img className='max-w-32 lg:max-w-50' src='/Logo.png'></img>
+          <a href="#" className="font-display font-bold text-2xl tracking-tighter text-white">
+            Vertice<span className="text-[#00F0FF]">.</span>
           </a>
           <div className="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
             <a href="#ia" className="hover:text-white transition-colors flex items-center gap-1">
@@ -355,7 +312,7 @@ export default function App() {
                 <p className="text-xs text-gray-400">Ouça nossa visão de mercado</p>
               </div>
               {/* INSIRA O LINK DO SEU ÁUDIO NO SRC ABAIXO */}
-              <audio ref={audioRef} src="manifest.mp3" preload="metadata" onEnded={() => setIsPlaying(false)}></audio>
+              <audio ref={audioRef} src="/manifest.mp3" preload="metadata" onEnded={() => setIsPlaying(false)}></audio>
             </div>
           </div>
         </div>
@@ -370,7 +327,7 @@ export default function App() {
               <div className="absolute inset-0 bg-[#00F0FF]/10 blur-[100px] rounded-full"></div>
               <div className="relative glass-card p-1 rounded-3xl border border-white/10 bg-[#030712] overflow-hidden" onMouseMove={handleMouseMove}>
                 <div className="absolute top-0 right-0 p-4 opacity-50"><i className="ph ph-cpu text-6xl text-[#00F0FF]"></i></div>
-                <div className="w-full aspect-square bg-[url(/maestro.jpeg)] bg-cover bg-center rounded-[22px] mix-blend-luminosity opacity-80"></div>
+                <div className="w-full aspect-square bg-[url('/maestro.jpeg')] bg-cover bg-center rounded-[22px] mix-blend-luminosity opacity-40"></div>
                 <div className="absolute inset-0 bg-gradient-to-tr from-[#030712] via-[#030712]/80 to-transparent rounded-[22px]"></div>
                 
                 {/* Elementos Flutuantes */}
@@ -564,7 +521,7 @@ export default function App() {
             </div>
 
             <div className="md:col-span-2 md:row-span-1 glass-card rounded-2xl overflow-hidden group relative">
-              <img src="/surfacex.jpeg" alt="Projeto 4" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100" />
+              <img src="surfacex.jpeg" alt="Projeto 4" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-transparent opacity-80"></div>
               <div className="absolute bottom-0 left-0 p-4">
                 <h3 className="text-lg font-bold text-white">Mockups Automotivos</h3>
@@ -614,7 +571,7 @@ export default function App() {
                     <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
                     <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
                   </div>
-                  <span className="text-gray-500 text-xs font-mono tracking-widest uppercase truncate ml-2">Como nosso algoritimo faz:</span>
+                  <span className="text-gray-500 text-xs font-mono tracking-widest uppercase truncate ml-2">processamento.json</span>
                   <i className="ph ph-code text-gray-500 ml-2"></i>
                 </div>
 
@@ -725,6 +682,60 @@ export default function App() {
         </div>
       </section>
 
+      {/* Fundadores Section */}
+      <section id="fundadores" className="py-24 relative z-10 border-t border-white/5 bg-[#030712]">
+        <div className="absolute left-0 top-0 w-1/4 h-full bg-gradient-to-r from-[#0055FF]/5 to-transparent z-0 pointer-events-none"></div>
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="text-center mb-16 reveal">
+            <span className="text-[#00F0FF] font-semibold text-sm tracking-wider uppercase mb-2 flex items-center justify-center gap-2">
+              <i className="ph-fill ph-users text-lg"></i> Liderança
+            </span>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Mentes por trás da Vertice.</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+              Combinamos visão estratégica e excelência técnica para elevar o padrão do seu mercado.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            {/* Fundador 1 */}
+            <div className="glass-card p-10 rounded-3xl group flex flex-col items-center text-center reveal" onMouseMove={handleMouseMove}>
+              <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-[#0055FF]/30 mb-6 group-hover:border-[#00F0FF]/50 transition-colors shadow-[0_0_30px_rgba(0,85,255,0.2)]">
+                <img src="/founder_one.jpeg" alt="Founder_One" className="w-full h-full object-cover scale-100 grayscale group-hover:grayscale-0 transition-all duration-500" />
+              </div>
+              <h3 className="text-2xl font-display font-bold mb-1">Lucas Barbosa</h3>
+              <span className="text-[#00F0FF] text-sm font-mono mb-6 uppercase tracking-wider">Fundador / Direção de Arte e Espec. em Rótulos Industriais</span>
+              <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                Designer Gráfico com seis anos de atuação no desenvolvimento de soluções visuais para marcas, produtos e comunicação comercial. Crio identidades visuais, logomarcas, rótulos, embalagens e peças digitais com foco em estratégia, acabamento técnico e valorização da marca.
+              </p>
+              {/* <div className="flex gap-3 mt-auto">
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#0055FF] transition-colors text-white"><i className="ph-fill ph-linkedin-logo text-lg"></i></a>
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#00F0FF] transition-colors text-white group-hover:text-[#030712]"><i className="ph-fill ph-instagram-logo text-lg"></i></a>
+              </div> */}
+            </div>
+
+            {/* Fundador 2 */}
+            <div className="glass-card p-10 rounded-3xl group flex flex-col items-center text-center reveal" style={{ transitionDelay: '100ms' }} onMouseMove={handleMouseMove}>
+              <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-[#0055FF]/30 mb-6 group-hover:border-[#00F0FF]/50 transition-colors shadow-[0_0_30px_rgba(0,85,255,0.2)]">
+                <img src="/founder_two.jpg" alt="Founder_two" className="w-full h-full object-cover scale-130 grayscale group-hover:grayscale-0 transition-all duration-500" />
+              </div>
+              <h3 className="text-2xl font-display font-bold mb-1">Jose Paulo Souza</h3>
+              <span className="text-[#00F0FF] text-sm font-mono mb-6 uppercase tracking-wider">Fundador / Diretor 3D e Espec. em IA Generativa</span>
+              <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                Há mais de uma década no mercado, minha área de maior atuação é no desenvolvimento 3D. Já desenvolvi projetos arquitetônicos e industriais para diversas empresas. Após o surgimento da inteligência artificial, me especializei no ramo e hoje sou especialista em criação de personagens consistentes e perfeitos para divulgação de marcas e produtos.
+              
+              </p>
+              {/* <div className="flex gap-3 mt-auto">
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#0055FF] transition-colors text-white"><i className="ph-fill ph-linkedin-logo text-lg"></i></a>
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#00F0FF] transition-colors text-white group-hover:text-[#030712]"><i className="ph-fill ph-instagram-logo text-lg"></i></a>
+              </div> */}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-black py-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
@@ -759,56 +770,28 @@ export default function App() {
               </div>
             ) : (
               <form className="space-y-4" onSubmit={handleFormSubmit}>
-  <div>
-    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Nome / Empresa</label>
-    <input 
-      type="text" 
-      required 
-      value={formData.nome}
-      onChange={(e) => setFormData({...formData, nome: e.target.value})}
-      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" 
-    />
-  </div>
-  <div>
-    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">WhatsApp de Contato</label>
-    <input 
-      type="tel" 
-      required 
-      value={formData.whatsapp}
-      onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
-      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" 
-    />
-  </div>
-
-  <div>
-    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">E-mail</label>
-    <input 
-      type="email" 
-      required 
-      value={formData.email}
-      onChange={(e) => setFormData({...formData, email: e.target.value})}
-      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" 
-    />
-  </div>
-
-  <div>
-    <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Foco Principal</label>
-    <select 
-      value={formData.foco}
-      onChange={(e) => setFormData({...formData, foco: e.target.value})}
-      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors appearance-none"
-    >
-      <option value="Rótulos e Produto Físico">Rótulos e Produto Físico</option>
-      <option value="Mídia, Criativos e Growth">Mídia, Criativos e Growth</option>
-      <option value="Identidade Visual & Branding">Identidade Visual & Branding</option>
-      <option value="Produção Audiovisual">Produção Audiovisual</option>
-      <option value="Consultoria Completa">Consultoria Completa</option>
-    </select>
-  </div>
-  <button type="submit" className="w-full py-4 rounded-xl bg-gradient-to-r from-[#0055FF] to-[#00F0FF] text-[#030712] font-bold hover:opacity-90 transition-opacity mt-4 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
-    Solicitar Avaliação
-  </button>
-</form>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Nome / Empresa</label>
+                  <input type="text" required className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">WhatsApp de Contato</label>
+                  <input type="tel" required className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-400 mb-1 uppercase">Foco Principal</label>
+                  <select className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00F0FF] transition-colors appearance-none">
+                    <option>Rótulos e Produto Físico</option>
+                    <option>Mídia, Criativos e Growth</option>
+                    <option>Identidade Visual & Branding</option>
+                    <option>Produção Audiovisual</option>
+                    <option>Consultoria Completa</option>
+                  </select>
+                </div>
+                <button type="submit" className="w-full py-4 rounded-xl bg-gradient-to-r from-[#0055FF] to-[#00F0FF] text-[#030712] font-bold hover:opacity-90 transition-opacity mt-4 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                  Solicitar Avaliação
+                </button>
+              </form>
             )}
           </div>
         </div>
