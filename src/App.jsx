@@ -243,9 +243,9 @@ export default function App() {
       <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${scrolled ? 'py-2' : 'py-4'}`}>
         <div className="absolute inset-0 bg-[#030712]/60 backdrop-blur-md border-b border-white/5"></div>
         <div className="max-w-7xl mx-auto px-6 relative z-10 flex justify-between items-center">
-          <a href="#" className="font-display font-bold text-2xl tracking-tighter text-white">
+          {/* <a href="#" className="font-display font-bold text-2xl tracking-tighter text-white">
             Vertice<span className="text-[#00F0FF]">.</span>
-          </a>
+          </a> */} <img className='max-w-40' src="/Logo.png" alt="Vertice Logo" />
           <div className="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
             <a href="#ia" className="hover:text-white transition-colors flex items-center gap-1">
               <i className="ph-fill ph-sparkle text-[#00F0FF]"></i> IA Edge
