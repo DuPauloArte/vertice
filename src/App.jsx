@@ -245,7 +245,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 relative z-10 flex justify-between items-center">
           {/* <a href="#" className="font-display font-bold text-2xl tracking-tighter text-white">
             Vertice<span className="text-[#00F0FF]">.</span>
-          </a> */} <img className='max-w-40' src="/Logo.png" alt="Vertice Logo" />
+          </a> */} <img className='max-w-50' src="/Logo.png" alt="Vertice Logo" />
           <div className="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
             <a href="#ia" className="hover:text-white transition-colors flex items-center gap-1">
               <i className="ph-fill ph-sparkle text-[#00F0FF]"></i> IA Edge
